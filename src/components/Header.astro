@@ -1,0 +1,75 @@
+---
+import Logo from "./Logo.astro";
+import { enlaceWhatsApp } from "../data/sitio";
+---
+
+<header class="header">
+  <div class="wrap fila">
+    <a href="/" class="marca" aria-label="Nexo Web, inicio"><Logo /></a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-primary contacto" href={enlaceWhatsApp()} target="_blank" rel="noopener">
+      <span class="largo">Escribir por&nbsp;</span>WhatsApp
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .fila {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .marca {
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-left: auto;
+  }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    color: var(--cobalt);
+  }
+
+  .contacto {
+    padding: 0.6rem 1.1rem;
+    font-size: var(--step--1);
+    white-space: nowrap;
+    gap: 0;
+  }
+
+  @media (max-width: 480px) {
+    .largo {
+      display: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    nav {
+      display: none;
+    }
+
+    .contacto {
+      margin-left: auto;
+    }
+  }
+</style>

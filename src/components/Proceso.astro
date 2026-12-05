@@ -1,0 +1,91 @@
+---
+const pasos = [
+  {
+    titulo: "Conversamos",
+    texto: "Una llamada de 15 minutos por WhatsApp para entender tu negocio y lo que más te preguntan tus clientes.",
+  },
+  {
+    titulo: "Te mostramos una demo",
+    texto: "En pocos días ves una versión de prueba con tu nombre, tus servicios y tus precios.",
+  },
+  {
+    titulo: "Lo construimos",
+    texto: "Terminamos la web y el asistente en una a tres semanas, según el paquete.",
+  },
+  {
+    titulo: "Lo publicamos y lo cuidamos",
+    texto: "Lo dejamos funcionando y cada mes revisamos las conversaciones para mejorar las respuestas.",
+  },
+];
+---
+
+<section class="section proceso">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Cómo trabajamos</h2>
+      <p>Cuatro pasos, y en ninguno necesitas saber de tecnología.</p>
+    </div>
+
+    <ol class="pasos">
+      {pasos.map((p, i) => (
+        <li>
+          <span class="numero" aria-hidden="true">{i + 1}</span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proceso {
+    background: var(--cobalt);
+    color: var(--white);
+  }
+
+  .proceso .section-head p {
+    color: #d5dcff;
+  }
+
+  .pasos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    counter-reset: none;
+  }
+
+  .pasos li {
+    border-top: 2px solid rgba(255, 255, 255, 0.35);
+    padding-top: 1.25rem;
+  }
+
+  .numero {
+    display: block;
+    font-size: var(--step-3);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--marigold);
+    margin-bottom: 0.9rem;
+  }
+
+  .pasos p {
+    margin-top: 0.6rem;
+    color: #dfe4ff;
+  }
+
+  @media (max-width: 900px) {
+    .pasos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pasos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

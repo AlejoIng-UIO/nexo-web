@@ -1,0 +1,74 @@
+---
+import { preguntas } from "../data/sitio";
+---
+
+<section id="preguntas" class="section">
+  <div class="wrap angosto">
+    <div class="section-head">
+      <h2>Preguntas frecuentes</h2>
+    </div>
+
+    <div class="lista">
+      {preguntas.map((q) => (
+        <details>
+          <summary>{q.pregunta}</summary>
+          <p>{q.respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .angosto {
+    max-width: 48rem;
+  }
+
+  .lista {
+    border-top: 2px solid var(--ink);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    font-size: var(--step-1);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  details[open] summary::after {
+    content: "–";
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  details p {
+    padding: 0 3rem 1.5rem 0;
+    color: var(--ink-soft);
+  }
+</style>

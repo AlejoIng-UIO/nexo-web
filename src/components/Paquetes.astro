@@ -1,0 +1,166 @@
+---
+import { paquetes, enlaceWhatsApp } from "../data/sitio";
+---
+
+<section id="paquetes" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Paquetes y precios</h2>
+      <p>Un pago para construirlo y un pago mensual para mantenerlo funcionando. Sin contratos largos.</p>
+    </div>
+
+    <div class="lista">
+      {paquetes.map((p) => (
+        <article class:list={["paquete", { destacado: p.destacado }]}>
+          {p.destacado && <p class="marca">El más pedido</p>}
+          <h3>{p.nombre}</h3>
+          <p class="para">{p.para}</p>
+          <p class="precio">{p.precio}</p>
+          <p class="mensual">+ {p.mensual}</p>
+          <ul>
+            {p.incluye.map((item) => <li>{item}</li>)}
+          </ul>
+          <a
+            class:list={["btn", p.destacado ? "btn-primary" : "btn-ghost"]}
+            href={enlaceWhatsApp(`Hola, me interesa el paquete ${p.nombre}.`)}
+            target="_blank"
+            rel="noopener"
+          >
+            Quiero {p.nombre}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p class="nota">
+      El consumo de mensajes de WhatsApp y de inteligencia artificial se cobra aparte, según el uso de tu negocio.
+      Te damos un estimado antes de empezar.
+    </p>
+  </div>
+</section>
+
+<style>
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .paquete {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--white);
+  }
+
+  .paquete.destacado {
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+    border-radius: var(--radius-l);
+    padding-block: 2.5rem;
+    margin-top: -0.5rem;
+  }
+
+  .marca {
+    align-self: flex-start;
+    margin-bottom: 1rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--marigold);
+    color: var(--ink);
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+
+  .para {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+  }
+
+  .destacado .para,
+  .destacado .mensual {
+    color: #c6cde0;
+  }
+
+  .precio {
+    margin-top: 1.5rem;
+    font-size: var(--step-2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .mensual {
+    color: var(--ink-soft);
+  }
+
+  ul {
+    margin: 1.5rem 0 2rem;
+    padding: 1.5rem 0 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .destacado ul {
+    border-color: #34405f;
+  }
+
+  li {
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.8rem;
+    height: 0.45rem;
+    border-left: 2px solid var(--cobalt);
+    border-bottom: 2px solid var(--cobalt);
+    transform: rotate(-45deg);
+  }
+
+  .destacado li::before {
+    border-color: var(--marigold);
+  }
+
+  .paquete .btn {
+    margin-top: auto;
+    justify-content: center;
+  }
+
+  .destacado .btn-primary {
+    background: var(--marigold);
+    color: var(--ink);
+  }
+
+  .destacado .btn-primary:hover {
+    background: var(--white);
+  }
+
+  .nota {
+    margin-top: 2rem;
+    max-width: 44rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .lista {
+      grid-template-columns: 1fr;
+      max-width: 30rem;
+    }
+
+    .paquete.destacado {
+      margin-top: 0;
+    }
+  }
+</style>

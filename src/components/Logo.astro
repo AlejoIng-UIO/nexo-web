@@ -1,0 +1,47 @@
+---
+// Logo: dos puntos unidos (el "nexo") + el nombre.
+interface Props {
+  claro?: boolean;
+}
+const { claro = false } = Astro.props;
+---
+
+<span class:list={["logo", { claro }]}>
+  <svg viewBox="0 0 40 20" aria-hidden="true">
+    <circle cx="6" cy="10" r="5" />
+    <circle cx="34" cy="10" r="5" />
+    <path d="M11 10 H29" stroke-width="3" stroke-linecap="round" />
+  </svg>
+  <span class="nombre">nexo web</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink);
+  }
+
+  .logo.claro {
+    color: var(--white);
+  }
+
+  svg {
+    width: 2.25rem;
+    height: auto;
+    fill: var(--cobalt);
+    stroke: currentColor;
+  }
+
+  .logo.claro svg {
+    fill: var(--marigold);
+  }
+
+  .nombre {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+</style>

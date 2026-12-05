@@ -1,0 +1,125 @@
+---
+const web = [
+  "Carga rápido y se ve bien en el celular",
+  "Aparece en Google y en Google Maps",
+  "Cada botón abre una conversación de WhatsApp",
+];
+
+const asistente = [
+  "Responde precios, horarios y ubicación",
+  "Agenda citas y envía recordatorios",
+  "Te pasa la conversación cuando hace falta",
+];
+---
+
+<section id="servicios" class="section servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Dos piezas que trabajan juntas</h2>
+      <p>La web atrae al cliente y lo lleva a WhatsApp. El asistente lo atiende en segundos, aunque tú estés ocupado.</p>
+    </div>
+
+    <div class="par">
+      <article class="pieza">
+        <h3>Una web que lleva a WhatsApp</h3>
+        <ul>{web.map((item) => <li>{item}</li>)}</ul>
+      </article>
+
+      <div class="nexo" aria-hidden="true">
+        <svg class="horizontal" viewBox="0 0 120 20">
+          <circle cx="8" cy="10" r="6" />
+          <circle cx="112" cy="10" r="6" />
+          <path d="M14 10 H106" />
+        </svg>
+        <svg class="vertical" viewBox="0 0 20 60">
+          <circle cx="10" cy="8" r="6" />
+          <circle cx="10" cy="52" r="6" />
+          <path d="M10 14 V46" />
+        </svg>
+      </div>
+
+      <article class="pieza">
+        <h3>Un asistente que atiende por ti</h3>
+        <ul>{asistente.map((item) => <li>{item}</li>)}</ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicios {
+    background: var(--white);
+    border-block: 1px solid var(--line);
+  }
+
+  .par {
+    display: grid;
+    grid-template-columns: 1fr 7rem 1fr;
+    align-items: center;
+  }
+
+  .pieza {
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    padding: 2rem;
+    background: var(--paper);
+  }
+
+  .pieza ul {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .pieza li {
+    padding-left: 1.6rem;
+    position: relative;
+  }
+
+  .pieza li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--cobalt);
+  }
+
+  .nexo svg {
+    fill: var(--cobalt);
+    stroke: var(--cobalt);
+    stroke-width: 3;
+  }
+
+  .horizontal {
+    width: 100%;
+    height: 20px;
+    margin-inline: -2px;
+  }
+
+  .vertical {
+    display: none;
+    width: 20px;
+    height: 60px;
+    margin-inline: auto;
+    margin-block: -2px;
+  }
+
+  @media (max-width: 760px) {
+    .par {
+      grid-template-columns: 1fr;
+    }
+
+    .horizontal {
+      display: none;
+    }
+
+    .vertical {
+      display: block;
+    }
+  }
+</style>

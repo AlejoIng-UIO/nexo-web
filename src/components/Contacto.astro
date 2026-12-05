@@ -1,0 +1,80 @@
+---
+import Logo from "./Logo.astro";
+import { sitio, enlaceWhatsApp } from "../data/sitio";
+const anio = new Date().getFullYear();
+---
+
+<section class="contacto">
+  <div class="wrap">
+    <h2>Cuéntanos de tu negocio por WhatsApp.</h2>
+    <p>Te respondemos el mismo día con una idea concreta de lo que podemos hacer y cuánto costaría.</p>
+    <a class="btn boton" href={enlaceWhatsApp()} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="wrap fila">
+    <Logo claro />
+    <p>{sitio.ciudad}</p>
+    <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>
+    <p class="derechos">© {anio} {sitio.nombre}</p>
+  </div>
+</footer>
+
+<style>
+  .contacto {
+    background: var(--ink);
+    color: var(--white);
+    padding-block: clamp(4rem, 9vw, 6.5rem);
+    text-align: center;
+  }
+
+  h2 {
+    font-size: var(--step-4);
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+
+  .contacto p {
+    max-width: 34rem;
+    margin: 1.25rem auto 0;
+    color: #c6cde0;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .boton {
+    margin-top: 2.25rem;
+    background: var(--marigold);
+    color: var(--ink);
+    font-size: var(--step-1);
+    padding: 1rem 1.75rem;
+  }
+
+  .boton:hover {
+    background: var(--white);
+  }
+
+  .pie {
+    background: var(--ink);
+    color: #c6cde0;
+    border-top: 1px solid #2a3654;
+    padding-block: 2rem;
+    font-size: var(--step--1);
+  }
+
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .pie a {
+    color: #c6cde0;
+  }
+
+  .derechos {
+    margin-left: auto;
+  }
+</style>
