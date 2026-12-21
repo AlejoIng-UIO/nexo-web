@@ -1,5 +1,5 @@
 // El "cerebro" del agente: recibe la conversación y devuelve la respuesta.
-// Lo usa el chat de prueba (agente/chat.ts) y luego lo usará WhatsApp.
+// Lo usan el chat de prueba (agente/chat.ts) y WhatsApp (netlify/functions/whatsapp.mts).
 
 import Anthropic from "@anthropic-ai/sdk";
 import { instrucciones } from "./conocimiento";
@@ -36,7 +36,11 @@ const herramientas: Anthropic.Tool[] = [
 
 export type Historial = Anthropic.MessageParam[];
 
-export async function responder(historial: Historial): Promise<string> {
+// Qué hacer cuando alguien pide una llamada. En la terminal se guarda en un archivo;
+// en WhatsApp se guarda en Netlify. Por eso se puede pasar otra función.
+export type Registrador = (datos: Interesado) => Promise<string>;
+
+export async function responder(historial: Historial, registrar: Registrador = registrarInteresado): Promise<string> {
   // El modelo puede pedir usar una herramienta; en ese caso la ejecutamos y le devolvemos el resultado.
   const textos: string[] = [];
   for (let vuelta = 0; vuelta < 5; vuelta++) {
@@ -61,7 +65,7 @@ export async function responder(historial: Historial): Promise<string> {
     const resultados: Anthropic.ToolResultBlockParam[] = [];
     for (const bloque of respuesta.content) {
       if (bloque.type === "tool_use" && bloque.name === "registrar_interesado") {
-        const texto = await registrarInteresado(bloque.input as Interesado);
+        const texto = await registrar(bloque.input as Interesado);
         resultados.push({ type: "tool_result", tool_use_id: bloque.id, content: texto });
       }
     }
