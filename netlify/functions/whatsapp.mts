@@ -45,6 +45,7 @@ export default async (req: Request): Promise<Response> => {
 
   const cuerpo = await req.text();
   if (!firmaValida(cuerpo, req.headers.get("x-hub-signature-256"))) {
+    console.warn("Webhook rechazado: la firma no coincide. Revisa META_APP_SECRET en Netlify.");
     return new Response("Firma inválida", { status: 401 });
   }
 
@@ -55,9 +56,13 @@ export default async (req: Request): Promise<Response> => {
     return new Response("JSON inválido", { status: 400 });
   }
 
-  for (const mensaje of extraerMensajes(datos)) {
+  const mensajes = extraerMensajes(datos);
+  console.log(`Webhook recibido de Meta: ${mensajes.length} mensaje(s) para responder.`);
+
+  for (const mensaje of mensajes) {
     try {
       await atender(mensaje);
+      console.log(`Respuesta enviada a ...${mensaje.de.slice(-4)}`);
     } catch (error) {
       console.error("Error al atender el mensaje", mensaje.id, error);
     }
@@ -77,8 +82,10 @@ function verificarWebhook(url: URL): Response {
   const esperado = process.env.WHATSAPP_VERIFY_TOKEN;
 
   if (modo === "subscribe" && esperado && token === esperado && reto) {
+    console.log("Webhook verificado por Meta.");
     return new Response(reto, { status: 200 });
   }
+  if (modo) console.warn("Meta intentó verificar el webhook, pero el token no coincide con WHATSAPP_VERIFY_TOKEN.");
   return new Response("Token de verificación incorrecto", { status: 403 });
 }
 
@@ -138,7 +145,7 @@ async function atender(mensaje: MensajeEntrante): Promise<void> {
   await enviarTexto(mensaje.de, respuesta);
 
   // Guardamos solo el texto de cada turno, para que la próxima vez el agente recuerde la conversación.
-    const todos: Turno[] = [
+  const todos: Turno[] = [
     ...previos,
     { role: "user", content: mensaje.texto },
     { role: "assistant", content: respuesta },
